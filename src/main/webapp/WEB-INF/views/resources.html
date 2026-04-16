@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resources</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-sm navbar-light bg-light">
+    <a class="navbar-brand" href="#">Lab Manager</a>
+
+    <div class="ml-auto">
+        <!-- Nút thêm thiết bị (Admin) -->
+        <a href="/resources/create" class="btn btn-success">
+            + Thêm thiết bị
+        </a>
+
+        <!-- Nút xem danh sách booking -->
+        <a th:href="@{/booking/list}" class="btn btn-primary">
+            Danh sách đăng ký
+        </a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-4">
+
+    <h3 class="mb-4">Danh sách thiết bị</h3>
+
+    <div class="row">
+
+        <!-- Lặp danh sách resource -->
+        <div class="col-md-4 mb-4" th:each="r : ${resources}">
+            <div class="card h-100 shadow-sm">
+
+                <!-- Ảnh -->
+                <img th:src="@{/${r.image}}" class="card-img-top"
+                     style="height:200px; object-fit:cover;">
+
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${r.name}"></h5>
+
+                    <p class="card-text">
+                        Số lượng còn:
+                        <span class="badge badge-info"
+                              th:text="${r.quantity}"></span>
+                    </p>
+                </div>
+
+                <div class="card-footer text-center">
+
+                    <!-- Nút đăng ký mượn -->
+                    <a th:href="@{/booking/formBooking(resourceId=${r.id})}"
+                       class="btn btn-primary btn-sm">
+                        Mượn
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

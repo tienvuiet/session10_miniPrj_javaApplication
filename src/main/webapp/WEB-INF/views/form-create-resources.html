@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm thiết bị</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <h3 class="mb-4">Thêm thiết bị mới</h3>
+
+    <form th:action="@{/resources/handle-submit}"
+          method="post"
+          th:object="${resourcesDTO}">
+
+        <!-- ID -->
+        <div class="form-group">
+            <label>Id</label>
+            <input type="number"
+                   class="form-control"
+                   placeholder="Nhập id thiết bị"
+                   th:field="*{id}">
+            <p class="error"
+               th:if="${#fields.hasErrors('id')}"
+               th:errors="*{id}"></p>
+        </div>
+
+        <!-- TÊN -->
+        <div class="form-group">
+            <label>Tên thiết bị</label>
+            <input type="text"
+                   class="form-control"
+                   placeholder="Nhập tên thiết bị"
+                   th:field="*{name}">
+            <p class="error"
+               th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"></p>
+        </div>
+
+        <!-- SỐ LƯỢNG -->
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number"
+                   class="form-control"
+                   min="1"
+                   placeholder="Nhập số lượng"
+                   th:field="*{quantity}">
+            <p class="error"
+               th:if="${#fields.hasErrors('quantity')}"
+               th:errors="*{quantity}"></p>
+        </div>
+
+        <!-- IMAGE (STRING) -->
+        <div class="form-group">
+            <label>Ảnh (tên file hoặc link)</label>
+            <input type="text"
+                   class="form-control"
+                   placeholder="VD: laptop.jpg hoặc /images/laptop.jpg"
+                   th:field="*{image}">
+            <p class="error"
+               th:if="${#fields.hasErrors('image')}"
+               th:errors="*{image}"></p>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="submit" class="btn btn-success">
+            Thêm mới
+        </button>
+
+        <a th:href="@{/resources}" class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </form>
+</div>
+
+</body>
+</html>

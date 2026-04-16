@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đăng ký mượn thiết bị</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <h3 class="mb-4">Đăng ký mượn thiết bị</h3>
+
+    <form th:action="@{/booking/handle-submit-booking}"
+          method="post"
+          th:object="${bookingDTO}">
+
+        <!-- resourceId -->
+        <input type="hidden" th:field="*{resourceId}">
+
+        <!-- THÔNG TIN SINH VIÊN -->
+        <h5>Thông tin sinh viên</h5>
+
+        <div class="form-group">
+            <label>Mã sinh viên (ID)</label>
+            <input type="number" class="form-control"
+                   placeholder="Nhập ID sinh viên"
+                   th:field="*{studentId}">
+            <p class="error"
+               th:if="${#fields.hasErrors('studentId')}"
+               th:errors="*{studentId}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text" class="form-control"
+                   placeholder="Nhập họ tên"
+                   th:field="*{studentName}">
+            <p class="error"
+               th:if="${#fields.hasErrors('studentName')}"
+               th:errors="*{studentName}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control"
+                   placeholder="example@gmail.com"
+                   th:field="*{email}">
+            <p class="error"
+               th:if="${#fields.hasErrors('email')}"
+               th:errors="*{email}"></p>
+        </div>
+
+        <hr>
+
+        <!-- THIẾT BỊ -->
+        <h5>Thông tin thiết bị</h5>
+
+        <div class="form-group">
+            <label>Thiết bị</label>
+            <input type="text"
+                   class="form-control"
+                   th:value="${resource.name}"
+                   readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number"
+                   class="form-control"
+                   min="1"
+                   th:field="*{quantity}">
+            <p class="error"
+               th:if="${#fields.hasErrors('quantity')}"
+               th:errors="*{quantity}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày mượn</label>
+            <input type="date"
+                   class="form-control"
+                   th:field="*{borrowDate}">
+            <p class="error"
+               th:if="${#fields.hasErrors('borrowDate')}"
+               th:errors="*{borrowDate}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày trả</label>
+            <input type="date"
+                   class="form-control"
+                   th:field="*{returnDate}">
+            <p class="error"
+               th:if="${#fields.hasErrors('returnDate')}"
+               th:errors="*{returnDate}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Lý do</label>
+            <textarea class="form-control"
+                      rows="3"
+                      th:field="*{reason}"></textarea>
+            <p class="error"
+               th:if="${#fields.hasErrors('reason')}"
+               th:errors="*{reason}"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Đăng ký
+        </button>
+
+        <a th:href="@{/resources}" class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </form>
+</div>
+
+</body>
+</html>

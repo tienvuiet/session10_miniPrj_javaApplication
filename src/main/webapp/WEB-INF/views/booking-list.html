@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách đăng ký</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-sm navbar-light bg-light">
+    <a class="navbar-brand" href="/resources">Lab Manager</a>
+
+    <div class="ml-auto">
+        <a th:href="@{/resources}" class="btn btn-secondary">
+            ← Quay lại thiết bị
+        </a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-4">
+
+    <h3 class="mb-4">Danh sách đăng ký mượn</h3>
+
+    <table class="table table-bordered table-hover text-center">
+        <thead class="thead-dark">
+        <tr>
+            <th>#</th>
+            <th>Sinh viên</th>
+            <th>Email</th>
+            <th>Thiết bị</th>
+            <th>Số lượng</th>
+            <th>Ngày mượn</th>
+            <th>Ngày trả</th>
+            <th>Lý do</th>
+            <th>Trạng thái</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="b, iStat : ${bookings}">
+            <td th:text="${iStat.index + 1}"></td>
+
+            <td th:text="${b.student.name}"></td>
+            <td th:text="${b.student.email}"></td>
+
+            <td th:text="${b.resource.name}"></td>
+
+            <td th:text="${b.quantity}"></td>
+
+            <td th:text="${b.borrowDate}"></td>
+            <td th:text="${b.returnDate}"></td>
+
+            <td th:text="${b.reason}"></td>
+
+            <!-- STATUS -->
+            <td>
+                <span th:if="${b.status == true}"
+                      class="badge badge-success">
+                    Đã duyệt
+                </span>
+
+                <span th:if="${b.status == false}"
+                      class="badge badge-warning">
+                    Chờ duyệt
+                </span>
+            </td>
+
+        </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>
