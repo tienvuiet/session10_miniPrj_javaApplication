@@ -1,12 +1,14 @@
 package com.example.session9miniprj.dto;
 
 import com.example.session9miniprj.validator.StockQuantity;
+import com.example.session9miniprj.validator.ValidDate;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
+@ValidDate
 @StockQuantity
 public class BookingDTO {
 

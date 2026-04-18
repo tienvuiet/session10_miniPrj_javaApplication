@@ -22,7 +22,9 @@
 
     <form th:action="@{/resources/handle-submit}"
           method="post"
-          th:object="${resourcesDTO}">
+          th:object="${resourcesDTO}"
+          enctype="multipart/form-data"
+    >
 
         <!-- ID -->
         <div class="form-group">
@@ -63,14 +65,17 @@
 
         <!-- IMAGE (STRING) -->
         <div class="form-group">
-            <label>Ảnh (tên file hoặc link)</label>
-            <input type="text"
+            <label>Upload ảnh</label>
+            <input type="file"
                    class="form-control"
-                   placeholder="VD: laptop.jpg hoặc /images/laptop.jpg"
-                   th:field="*{image}">
+                   placeholder="VD: laptop.jpg"
+                   th:field="*{file}">
+            <small class="form-text text-muted">
+                Chỉ cần nhập tên file ảnh (ví dụ: laptop.jpg)
+            </small>
             <p class="error"
-               th:if="${#fields.hasErrors('image')}"
-               th:errors="*{image}"></p>
+               th:if="${#fields.hasErrors('file')}"
+               th:errors="*{file}"></p>
         </div>
 
         <!-- BUTTON -->

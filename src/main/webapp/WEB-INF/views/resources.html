@@ -39,7 +39,8 @@
             <div class="card h-100 shadow-sm">
 
                 <!-- Ảnh -->
-                <img th:src="@{/${r.image}}" class="card-img-top"
+                <img th:src="@{/images/{img}(img=${r.file})}"
+                     class="card-img-top"
                      style="height:200px; object-fit:cover;">
 
                 <div class="card-body">

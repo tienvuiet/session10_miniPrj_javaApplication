@@ -1,18 +1,20 @@
 package com.example.session9miniprj.model;
 
+import org.springframework.web.multipart.MultipartFile;
+
 public class Resource {
     private Integer id;
     private String name;
-    private String image;
+    private String file;
     private Integer quantity;
 
     public Resource() {
     }
 
-    public Resource(Integer id, String name, String image, Integer quantity) {
+    public Resource(Integer id, String name, String file, Integer quantity) {
         this.id = id;
         this.name = name;
-        this.image = image;
+        this.file = file;
         this.quantity = quantity;
     }
 
@@ -32,12 +34,12 @@ public class Resource {
         this.name = name;
     }
 
-    public String getImage() {
-        return image;
+    public String getFile() {
+        return file;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setFile(String file) {
+        this.file = file;
     }
 
     public Integer getQuantity() {
@@ -47,5 +49,4 @@ public class Resource {
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
-
 }
